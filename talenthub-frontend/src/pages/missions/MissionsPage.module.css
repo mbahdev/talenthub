@@ -351,3 +351,207 @@
         padding: 18px;
     }
 }
+/* Accueil public */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 38px;
+    padding: 42px 44px;
+    border: 1px solid #dbeafe;
+    border-radius: 14px;
+    background: linear-gradient(115deg, #eff6ff 0%, #f8fbff 60%, #ffffff 100%);
+    color: #1f2937;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    top: -90px;
+    right: -65px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: rgba(59, 130, 246, 0.07);
+}
+
+.heroContent {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+}
+
+.heroEyebrow {
+    display: inline-block;
+    margin-bottom: 16px;
+    padding: 6px 12px;
+    border: 1px solid #dbeafe;
+    border-radius: 20px;
+    background: #fff;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.heroTitle {
+    margin: 0 0 15px;
+    color: #1f2937;
+    font-size: clamp(29px, 3.5vw, 40px);
+    font-weight: 750;
+    line-height: 1.25;
+}
+
+.heroTitle span {
+    display: block;
+    color: #2563eb;
+}
+
+.heroDescription {
+    max-width: 600px;
+    margin: 0 0 25px;
+    color: #6b7280;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.heroActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.primaryCta,
+.secondaryCta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 19px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.primaryCta {
+    border: 1px solid #2563eb;
+    background: #2563eb;
+    color: #fff;
+}
+
+.primaryCta:hover {
+    border-color: #1d4ed8;
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.secondaryCta {
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #374151;
+}
+
+.secondaryCta:hover {
+    border-color: #93c5fd;
+    background: #f9fafb;
+    color: #2563eb;
+}
+
+.benefits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #dbeafe;
+}
+
+.benefit {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #4b5563;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.benefit svg {
+    flex-shrink: 0;
+    color: #2563eb;
+}
+
+/* Invitation à rejoindre TalentHub */
+
+.joinSection {
+    margin-top: 42px;
+    padding: 34px 24px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+    text-align: center;
+}
+
+.joinSection h2 {
+    margin: 0 0 10px;
+    color: #1f2937;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.joinSection p {
+    max-width: 550px;
+    margin: 0 auto 20px;
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.joinSection .primaryCta {
+    background: #2563eb;
+    color: #fff;
+}
+
+.joinSection .primaryCta:hover {
+    background: #1d4ed8;
+}
+
+/* Responsive accueil */
+
+@media (max-width: 600px) {
+    .hero {
+        padding: 30px 22px;
+        border-radius: 12px;
+    }
+
+    .heroTitle {
+        font-size: 29px;
+    }
+
+    .heroDescription {
+        font-size: 14px;
+    }
+
+    .heroActions {
+        flex-direction: column;
+    }
+
+    .heroActions a {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .benefits {
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 25px;
+    }
+
+    .joinSection {
+        padding: 28px 18px;
+    }
+
+    .joinSection h2 {
+        font-size: 20px;
+    }
+}

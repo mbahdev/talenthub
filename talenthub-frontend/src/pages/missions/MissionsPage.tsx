@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { Heart } from "lucide-react";
+import { Heart, BriefcaseBusiness, Users, Zap } from "lucide-react";
 
 import authService from "../../services/authService";
 import missionService from "../../services/missionService";
@@ -48,17 +48,19 @@ function MissionsPage() {
     const favoriteMutation = useMutation({
         mutationFn: (missionId: number) =>
             favoriteService.add(currentUser!.id, missionId),
-        onSuccess: () => queryClient.invalidateQueries({
-            queryKey: ["favorites", currentUser?.id],
-        }),
+        onSuccess: () =>
+            queryClient.invalidateQueries({
+                queryKey: ["favorites", currentUser?.id],
+            }),
     });
 
     const removeFavoriteMutation = useMutation({
         mutationFn: (missionId: number) =>
             favoriteService.remove(currentUser!.id, missionId),
-        onSuccess: () => queryClient.invalidateQueries({
-            queryKey: ["favorites", currentUser?.id],
-        }),
+        onSuccess: () =>
+            queryClient.invalidateQueries({
+                queryKey: ["favorites", currentUser?.id],
+            }),
     });
 
     const {
@@ -138,15 +140,62 @@ function MissionsPage() {
 
     return (
         <section className={styles.container}>
+            {!isAuthenticated && (
+                <section className={styles.hero}>
+                    <div className={styles.heroContent}>
+                        <span className={styles.heroEyebrow}>
+                            Bienvenue sur TalentHub
+                        </span>
+
+                        <h1 className={styles.heroTitle}>
+                            Les bonnes opportunités
+                            <span> commencent ici.</span>
+                        </h1>
+
+                        <p className={styles.heroDescription}>
+                            Freelance ou entreprise, trouvez les bonnes personnes
+                            et les bonnes missions pour faire avancer vos projets.
+                        </p>
+
+                        <div className={styles.heroActions}>
+                            <Link to="/register" className={styles.primaryCta}>
+                                Créer un compte
+                            </Link>
+                            <Link to="/login" className={styles.secondaryCta}>
+                                Se connecter
+                            </Link>
+                        </div>
+
+                        <div className={styles.benefits}>
+                            <div className={styles.benefit}>
+                                <BriefcaseBusiness size={19} />
+                                <span>Des missions variées</span>
+                            </div>
+                            <div className={styles.benefit}>
+                                <Users size={19} />
+                                <span>Des talents qualifiés</span>
+                            </div>
+                            <div className={styles.benefit}>
+                                <Zap size={19} />
+                                <span>Une mise en relation simple</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            )}
+
             <div className={styles.heading}>
                 <div>
                     <h1>{isClient ? "Mes missions" : "Explorer les missions"}</h1>
                     <p>
                         {isClient
                             ? "Retrouvez et gérez les missions que vous avez publiées."
-                            : "Découvrez les opportunités disponibles sur TalentHub."}
+                            : isFreelance
+                                ? "Découvrez les opportunités disponibles sur TalentHub."
+                                : "Découvrez un aperçu des opportunités disponibles sur TalentHub."}
                     </p>
                 </div>
+
                 <span className={styles.missionCount}>
                     {filteredMissions.length} mission(s)
                 </span>
@@ -165,7 +214,9 @@ function MissionsPage() {
                     <select
                         className={styles.filterSelect}
                         value={statusFilter}
-                        onChange={event => setStatusFilter(event.target.value as StatusFilter)}
+                        onChange={event =>
+                            setStatusFilter(event.target.value as StatusFilter)
+                        }
                     >
                         <option value="ALL">Tous les statuts</option>
                         <option value="OPEN">Ouvertes</option>
@@ -177,14 +228,20 @@ function MissionsPage() {
                 <select
                     className={styles.filterSelect}
                     value={remoteFilter}
-                    onChange={event => setRemoteFilter(event.target.value as RemoteFilter)}
+                    onChange={event =>
+                        setRemoteFilter(event.target.value as RemoteFilter)
+                    }
                 >
                     <option value="ALL">Tous les lieux</option>
                     <option value="REMOTE">Télétravail</option>
                     <option value="ONSITE">Sur site</option>
                 </select>
 
-                <button type="button" className={styles.resetButton} onClick={resetFilters}>
+                <button
+                    type="button"
+                    className={styles.resetButton}
+                    onClick={resetFilters}
+                >
                     Réinitialiser
                 </button>
             </div>
@@ -199,8 +256,13 @@ function MissionsPage() {
                                 ? "Vous n'avez publié aucune mission pour le moment."
                                 : "Aucune mission disponible pour le moment."}
                     </p>
+
                     {(missions?.length ?? 0) > 0 && (
-                        <button type="button" className={styles.resetButton} onClick={resetFilters}>
+                        <button
+                            type="button"
+                            className={styles.resetButton}
+                            onClick={resetFilters}
+                        >
                             Effacer les filtres
                         </button>
                     )}
@@ -208,7 +270,10 @@ function MissionsPage() {
             ) : (
                 <div className={styles.grid}>
                     {filteredMissions.map(mission => {
-                        const authenticatedMission = isAuthenticated ? mission as Mission : null;
+                        const authenticatedMission = isAuthenticated
+                            ? mission as Mission
+                            : null;
+
                         const status = authenticatedMission?.status;
 
                         const statusClass = {
@@ -225,11 +290,16 @@ function MissionsPage() {
                         const missionIsFavorite = isFavorite(mission.id);
 
                         const missionSkills = authenticatedMission?.skillIds
-                            .map(skillId => skills.find(skill => skill.id === skillId))
+                            .map(skillId =>
+                                skills.find(skill => skill.id === skillId)
+                            )
                             .filter(skill => skill !== undefined) ?? [];
 
                         return (
-                            <article key={mission.id} className={`${styles.card} ${cardClass}`}>
+                            <article
+                                key={mission.id}
+                                className={`${styles.card} ${cardClass}`}
+                            >
                                 <div className={styles.cardTop}>
                                     <div className={styles.cardMeta}>
                                         {authenticatedMission && (
@@ -237,6 +307,7 @@ function MissionsPage() {
                                                 {authenticatedMission.status}
                                             </span>
                                         )}
+
                                         {authenticatedMission && (
                                             <span className={styles.budget}>
                                                 {authenticatedMission.budget.toLocaleString("fr-FR")} €
@@ -248,35 +319,49 @@ function MissionsPage() {
                                         <button
                                             type="button"
                                             className={`${styles.favoriteButton} ${
-                                                missionIsFavorite ? styles.favoriteActive : ""
+                                                missionIsFavorite
+                                                    ? styles.favoriteActive
+                                                    : ""
                                             }`}
                                             onClick={() => handleFavorite(mission.id)}
                                             disabled={
                                                 favoriteMutation.isPending ||
                                                 removeFavoriteMutation.isPending
                                             }
-                                            aria-label={missionIsFavorite
-                                                ? "Retirer des favoris"
-                                                : "Ajouter aux favoris"}
-                                            title={missionIsFavorite
-                                                ? "Retirer des favoris"
-                                                : "Ajouter aux favoris"}
+                                            aria-label={
+                                                missionIsFavorite
+                                                    ? "Retirer des favoris"
+                                                    : "Ajouter aux favoris"
+                                            }
+                                            title={
+                                                missionIsFavorite
+                                                    ? "Retirer des favoris"
+                                                    : "Ajouter aux favoris"
+                                            }
                                         >
                                             <Heart
                                                 size={20}
-                                                fill={missionIsFavorite ? "currentColor" : "none"}
+                                                fill={
+                                                    missionIsFavorite
+                                                        ? "currentColor"
+                                                        : "none"
+                                                }
                                             />
                                         </button>
                                     )}
                                 </div>
 
                                 <h2 className={styles.cardTitle}>{mission.title}</h2>
-                                <p className={styles.description}>{mission.description}</p>
+                                <p className={styles.description}>
+                                    {mission.description}
+                                </p>
 
                                 <div className={styles.details}>
                                     <span>{mission.location}</span>
                                     <span className={styles.separator}>•</span>
-                                    <span>{mission.remote ? "Télétravail" : "Sur site"}</span>
+                                    <span>
+                                        {mission.remote ? "Télétravail" : "Sur site"}
+                                    </span>
                                 </div>
 
                                 {missionSkills.length > 0 && (
@@ -288,7 +373,10 @@ function MissionsPage() {
                                 )}
 
                                 <div className={styles.cardFooter}>
-                                    <Link to={`/missions/${mission.id}`} className={styles.detailsLink}>
+                                    <Link
+                                        to={`/missions/${mission.id}`}
+                                        className={styles.detailsLink}
+                                    >
                                         Voir les détails
                                         <span aria-hidden="true"> →</span>
                                     </Link>
@@ -297,6 +385,19 @@ function MissionsPage() {
                         );
                     })}
                 </div>
+            )}
+
+            {!isAuthenticated && (
+                <section className={styles.joinSection}>
+                    <h2>Prêt à rejoindre TalentHub ?</h2>
+                    <p>
+                        Créez votre compte et commencez à explorer les possibilités
+                        qui correspondent à vos ambitions.
+                    </p>
+                    <Link to="/register" className={styles.primaryCta}>
+                        Rejoindre TalentHub
+                    </Link>
+                </section>
             )}
 
             {(favoriteMutation.isError || removeFavoriteMutation.isError) && (
