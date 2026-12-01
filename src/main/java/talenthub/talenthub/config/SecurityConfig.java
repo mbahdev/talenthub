@@ -74,7 +74,7 @@ public class SecurityConfig {
 
                         // Compétences
                         .requestMatchers(HttpMethod.GET, "/api/skills")
-                        .hasAnyRole("CLIENT", "FREELANCE")
+                        .permitAll()
 
                         .requestMatchers(HttpMethod.POST, "/api/skills")
                         .hasAnyRole("CLIENT", "FREELANCE")
